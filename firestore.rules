@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Specto Firestore szabályok.
+// Minden adat a users/{uid} alatt van. Csak a bejelentkezett, saját UID-jú
+// felhasználó olvashat és írhat. Minden más útvonal alapból tiltott.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // A felhasználó profil-dokumentuma: users/{uid}
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    // Az alatta lévő gyűjtemények: saved_content, watched_episodes, search_history
+    match /users/{userId}/{document=**} {
+      allow read, write: if isOwner(userId);
+    }
+  }
+}
