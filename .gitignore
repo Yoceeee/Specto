@@ -4,6 +4,9 @@ build/
 
 # Local configuration files
 local.properties
+
+# Firebase konfiguráció: a titkos fájlt a CI GitHub Secretből hozza létre
+app/google-services.json
 secrets.properties
 
 # Android Studio and IntelliJ IDEA files
