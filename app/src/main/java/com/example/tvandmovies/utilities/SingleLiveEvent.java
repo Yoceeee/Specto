@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
-import org.chromium.base.Log;
+import android.util.Log;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**

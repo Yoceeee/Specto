@@ -34,7 +34,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import org.chromium.base.Log;
+import android.util.Log;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -710,13 +710,13 @@ public class ContentRepository {
                 // Szinkronizáljuk vissza Firebase-be, hogy a többi eszköz is lássa a metaadatot
                 CloudPaths.savedContent(uid, item.getId())
                         .set(item)
-                        .addOnSuccessListener(aVoid -> android.util.Log.d(TAG, "Sync: Metaadat feltöltve Firebase-be: " + item.getTitle()))
-                        .addOnFailureListener(e -> android.util.Log.e(TAG, "Sync: Hiba a metaadat feltöltésekor", e));
+                        .addOnSuccessListener(aVoid -> Log.d(TAG, "Sync: Metaadat feltöltve Firebase-be: " + item.getTitle()))
+                        .addOnFailureListener(e -> Log.e(TAG, "Sync: Hiba a metaadat feltöltésekor", e));
 
-                android.util.Log.d(TAG, "Sync: Pótolva a hiányzó sorozat metaadat: " + item.getTitle());
+                Log.d(TAG, "Sync: Pótolva a hiányzó sorozat metaadat: " + item.getTitle());
             }
         } catch (IOException e) {
-            android.util.Log.e(TAG, "Sync: Hiba a metaadat pótlásakor: " + seriesId, e);
+            Log.e(TAG, "Sync: Hiba a metaadat pótlásakor: " + seriesId, e);
         }
     }
 
